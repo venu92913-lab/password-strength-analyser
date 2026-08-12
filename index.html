@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Password Strength Analyzer & Cryptography Lab</title>
+  <meta name="description" content="Evaluate password strength, Shannon entropy, cracking times, salted password database reuse detection, and cryptography concepts.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Animated Interactive Canvas Background -->
+  <canvas id="bg-canvas"></canvas>
+
+  <div class="app-container">
+
+    <!-- Header & Glass Navigation Bar -->
+    <header>
+      <div class="nav-bar">
+        <div class="logo-group">
+          <div class="logo-icon">🛡️</div>
+          <div>
+            <div class="logo-title">CipherGuard</div>
+            <div class="logo-subtitle">Password Strength & Cryptography Lab</div>
+          </div>
+        </div>
+
+        <nav class="nav-tabs">
+          <button class="tab-btn active" data-tab="analyzer">
+            <span>🔍</span> Analyzer
+          </button>
+          <button class="tab-btn" data-tab="generator">
+            <span>⚡</span> Generator & Enhancer
+          </button>
+          <button class="tab-btn" data-tab="vault">
+            <span>🔒</span> Password Vault (Reuse DB)
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Live Password Input Section -->
+    <div id="main-input-section" class="glass-card" style="margin-bottom: 1.5rem;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; flex-wrap: wrap; gap: 0.5rem;">
+        <label for="pwd-input" style="font-weight: 700; font-size: 1rem; color: var(--text-main); display: flex; align-items: center; gap: 0.5rem;">
+          <svg width="20" height="20" fill="none" stroke="var(--primary-cyan)" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Enter Password to Evaluate
+        </label>
+        <span style="font-size: 0.8rem; color: var(--text-muted);">
+          🔒 Evaluated 100% locally via Web Crypto API
+        </span>
+      </div>
+
+      <div class="password-input-wrapper" style="margin-bottom: 1rem;">
+        <input type="password" id="pwd-input" class="password-input" placeholder="Type or paste any password here..." autocomplete="off" spellcheck="false" />
+        <button id="toggle-pwd-btn" class="password-toggle-btn" title="Toggle Visibility">🔒</button>
+      </div>
+
+      <div style="display: flex; gap: 0.75rem; justify-content: flex-end; flex-wrap: wrap;">
+        <button class="btn btn-secondary btn-sm" id="save-vault-main-btn">
+          💾 Save Salted Hash to Vault
+        </button>
+      </div>
+    </div>
+
+    <!-- Tab Views -->
+    <main>
+      <div id="tab-analyzer" class="tab-content active"></div>
+      <div id="tab-generator" class="tab-content"></div>
+      <div id="tab-vault" class="tab-content"></div>
+    </main>
+
+    <!-- Footer -->
+    <footer style="margin-top: 3rem; text-align: center; color: var(--text-dim); font-size: 0.85rem; border-top: 1px solid var(--border-glass); padding-top: 1.5rem;">
+      <p>CipherGuard • Educational Password Security Suite</p>
+      <p style="margin-top: 0.25rem;">Built with Web Crypto API • Shannon Entropy Evaluation • Salted SHA-256 Hashes</p>
+    </footer>
+
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
